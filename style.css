@@ -1,0 +1,80 @@
+/* Estilos Gerais (Reset) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    overflow-x: hidden; /* Evita a barra de rolagem horizontal */
+}
+
+/* Estilo do Menu de Navegação */
+.nav-menu {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Inicia o menu fora da tela */
+    width: 250px;
+    height: 100%;
+    background-color: #333;
+    transition: left 0.4s ease-in-out; /* A animação de deslizamento */
+    z-index: 10;
+}
+
+.nav-menu.active {
+    left: 0; /* Move o menu para a tela */
+}
+
+.nav-menu ul {
+    list-style: none;
+    padding: 20px 0;
+}
+
+.nav-menu ul li a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.nav-menu ul li a:hover {
+    background-color: #555;
+}
+
+.nav-menu ul .menu-spacer {
+    height: 60px; /* Ajuste este valor conforme a necessidade */
+}
+
+/* Estilo do Ícone de Hambúrguer */
+.hamburguer-icon {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+.line {
+    width: 100%;
+    height: 3px;
+    background-color: black;
+    margin: 5px 0;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+/* Animação de Morphing do Ícone */
+.hamburguer-icon.active .line-1 {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburguer-icon.active .line-2 {
+    opacity: 0;
+}
+
+.hamburguer-icon.active .line-3 {
+    transform: translateY(-8px) rotate(-45deg);
+}
